@@ -1,13 +1,9 @@
 class Cashier {
-    int n, cnt, disc;
+    int n, disc, cnt = 0;
     unordered_map<int, int> mpp;
 
 public:
-    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
-        this->n = n;
-        cnt = 0;
-        disc = discount;
-
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) : n(n), disc(discount) {
         for (int i = 0; i < products.size(); i++) {
             mpp[products[i]] = prices[i];
         }
@@ -21,11 +17,7 @@ public:
             total += (double)amount[i] * mpp[product[i]];
         }
 
-        if (cnt == n) {
-            cnt = 0;
-            return total * ((double)(100 - disc) / 100);
-        }
-
+        if (cnt % n == 0) return total * ((double)(100 - disc) / 100);
         return total;
     }
 };
