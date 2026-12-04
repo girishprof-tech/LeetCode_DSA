@@ -11,27 +11,21 @@
  */
 class Solution {
 public:
-    TreeNode* helper(TreeNode* root) {
-        if (root == nullptr) return nullptr;
-
-        TreeNode* last = helper(root->left);
-        TreeNode* f = helper(root->right);
-        
-        if (last) {
-            last->right = root->right;
-            root->right = root->left;
-        }
-
-        root->left = nullptr;
-
-        if (f == nullptr) {
-            if (last == nullptr) return root;
-            return last;
-        }
-
-        return f;
-    }
     void flatten(TreeNode* root) {
-        helper(root);
+        TreeNode* curr = root;
+
+        while (curr != nullptr) {
+            if (curr->left != nullptr) {
+                TreeNode* prev = curr->left;
+                while (prev->right != nullptr) {
+                    prev = prev->right;
+                }
+                prev->right = curr->right;
+                curr->right = curr->left;
+                curr->left = nullptr;
+            }
+
+            curr = curr->right;
+        }
     }
 };
