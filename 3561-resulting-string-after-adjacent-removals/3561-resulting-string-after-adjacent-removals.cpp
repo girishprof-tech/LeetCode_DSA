@@ -3,31 +3,14 @@ public:
     string resultingString(string s) {
         int n = s.length();
         string ans = "";
-        stack<int> st;
 
         for (char ch : s) {
-            if (st.empty()) {
-                st.push(ch - 97);
-                continue;
+            if (!ans.empty() && (abs(ans.back() - ch) == 1 || abs(ans.back() - ch) == 25)) {
+                ans.pop_back();
             }
-
-            int top = st.top();
-            st.pop();
-            
-            if ((ch == 'a' && top == 25) || (ch == 'z' && top == 0)) continue;
-
-            if ((ch - 97 != top + 1) && (ch - 97 != top - 1)) {
-                st.push(top);
-                st.push(ch - 97);
-            }
+            else ans.push_back(ch);
         }
 
-        while (!st.empty()) {
-            ans += st.top() + 'a';
-            st.pop();
-        }
-
-        reverse(ans.begin(), ans.end());
         return ans;
     }
 };
