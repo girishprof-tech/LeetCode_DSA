@@ -6,25 +6,24 @@ public:
         stack<int> st;
 
         for (char ch : s) {
-            if (!st.empty()) {
-                int top = st.top();
-                st.pop();
-                
-                if ((ch == 'a' && top == 25) || (ch == 'z' && top == 0)) {
-                    continue;
-                }
-                if ((ch - 97 != top + 1) && (ch - 97 != top - 1)) {
-                    st.push(top);
-                    st.push(ch - 97);
-                }
+            if (st.empty()) {
+                st.push(ch - 97);
+                continue;
             }
-            else {
+
+            int top = st.top();
+            st.pop();
+            
+            if ((ch == 'a' && top == 25) || (ch == 'z' && top == 0)) continue;
+
+            if ((ch - 97 != top + 1) && (ch - 97 != top - 1)) {
+                st.push(top);
                 st.push(ch - 97);
             }
         }
 
         while (!st.empty()) {
-            ans += st.top() + 97;
+            ans += st.top() + 'a';
             st.pop();
         }
 
