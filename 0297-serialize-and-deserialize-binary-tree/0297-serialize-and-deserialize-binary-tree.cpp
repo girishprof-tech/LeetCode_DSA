@@ -17,37 +17,21 @@ public:
 
 		queue<TreeNode*> q;
 		q.push(root);
-        ans += to_string(root->val) + ' ';
-        int last = 1;
 
 		while (!q.empty()) {
-			int n = q.size();
+            TreeNode* node = q.front();
+            q.pop();
 
-			for (int i = 0; i < n; i++) {
-				TreeNode* node = q.front();
-				q.pop();
-	
-				if (node->left) {
-					q.push(node->left);
-                    ans += to_string(node->left->val) + ' ';
-                    last = ans.size();
-				}
-                else {
-                    ans += "n ";
-                }
+            if (node == NULL) ans.append("n ");
+            else ans.append(to_string(node->val) + ' ');
 
-				if (node->right) {
-					q.push(node->right);
-                    ans += to_string(node->right->val) + ' ';
-                    last = ans.size();
-				}
-                else {
-                    ans += "n ";
-                }
-			}
+            if (node) {
+                q.push(node->left);
+                q.push(node->right);
+            }
 		}
 
-		return ans.substr(0, last);
+		return ans;
     }
 
     // Decodes your encoded data to tree.
