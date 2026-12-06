@@ -11,18 +11,33 @@
  */
 class Solution {
 public:
-    void recr(vector<int>& ans, TreeNode* root) {
-        if (root == nullptr) return;
-
-        if (root->left != nullptr) recr(ans, root->left);
-
-        ans.push_back(root->val);
-
-        if (root->right != nullptr) recr(ans, root->right);
-    }
     vector<int> inorderTraversal(TreeNode* root) {
+        TreeNode* curr = root;
         vector<int> ans;
-        recr(ans, root);
+
+        while (curr) {
+            if (curr->left == NULL) {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            }
+            else {
+                TreeNode* temp = curr->left;
+                while (temp->right != NULL && temp->right != curr) {
+                    temp = temp->right;
+                }
+                
+                if (temp->right == curr) {
+                    temp->right = nullptr;
+                    ans.push_back(curr->val);
+                    curr = curr->right;
+                }
+                else {
+                    temp->right = curr;
+                    curr = curr->left;
+                }
+            }
+        }
+
         return ans;
     }
 };
