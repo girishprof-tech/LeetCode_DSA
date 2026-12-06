@@ -11,17 +11,32 @@
  */
 class Solution {
 public:
-    void recr(vector<int>& ans, TreeNode* root) {
-        if (root == nullptr) return;
-
-        ans.push_back(root->val);
-        if (root->left != nullptr) recr(ans, root->left);
-        if (root->right != nullptr) recr(ans, root->right);
-    }
     vector<int> preorderTraversal(TreeNode* root) {
         vector<int> ans;
+        TreeNode* curr = root;
 
-        recr(ans, root);
+        while (curr != NULL) {
+            if (curr->left == NULL) {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            }
+            else {
+                TreeNode* temp = curr->left;
+                while (temp->right != NULL && temp->right != curr) {
+                    temp = temp->right;
+                }
+
+                if (temp->right == NULL) {
+                    temp->right = curr;
+                    ans.push_back(curr->val);
+                    curr = curr->left;
+                }
+                else {
+                    temp->right = nullptr;
+                    curr = curr->right;
+                }
+            }
+        }
 
         return ans;
     }
