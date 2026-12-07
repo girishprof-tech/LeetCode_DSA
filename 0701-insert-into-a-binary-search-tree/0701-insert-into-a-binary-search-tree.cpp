@@ -12,24 +12,22 @@
 class Solution {
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        TreeNode* newNode = new TreeNode(val);
-        if (root == nullptr) return newNode;
+        TreeNode* node = new TreeNode(val);
+        if (root == NULL) return node;
 
+        TreeNode* prev = root;
         TreeNode* curr = root;
-        while (true) {
-            if (curr->val > val) {
-                if (curr->left) curr = curr->left;
-                else {
-                    curr->left = newNode;
-                    break;
-                }
+        while (curr) {
+            prev = curr;
+            if (val > curr->val) {
+                curr = curr->right;
+
+                if (curr == NULL) prev->right = node;
             }
             else {
-                if (curr->right) curr = curr->right;
-                else {
-                    curr->right = newNode;
-                    break;
-                }
+                curr = curr->left;
+
+                if (curr == NULL) prev->left = node;
             }
         }
 
