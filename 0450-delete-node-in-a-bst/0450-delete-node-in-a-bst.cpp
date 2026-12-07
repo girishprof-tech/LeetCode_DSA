@@ -13,29 +13,26 @@
 class Solution {
 public:
     TreeNode* deleteNode(TreeNode* root, int key) {
-        if (!root) return nullptr;
-
+        if (root == NULL) return root;
+        
         if (root->val > key) {
             root->left = deleteNode(root->left, key);
-        } 
+        }
         else if (root->val < key) {
             root->right = deleteNode(root->right, key);
         }
         else {
-            if (!root->left) {
+            if (root->left == NULL) {
                 return root->right;
             }
-            if (!root->right) {
+            if (root->right == NULL) {
                 return root->left;
             }
 
-            TreeNode* next = root->right;
-            while (next->left) {
-                next = next->left;
-            }
-
-            root->val = next->val;
-            root->right = deleteNode(root->right, root->val);
+            TreeNode* temp = root->right;
+            while (temp->left != NULL) temp = temp->left;
+            root->val = temp->val;
+            root->right = deleteNode(root->right, temp->val);
         }
 
         return root;
