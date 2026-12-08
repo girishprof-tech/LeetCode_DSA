@@ -11,8 +11,11 @@ public:
         for (int i = 0; i < n - 1; i++) {
             front += nums[i];
             last -= nums[i];
-            
-            long long val = abs((front / (i + 1)) - (last / (n - 1 - i)));
+
+            long long left = front / (i + 1);
+            long long right = last / (n - 1 - i);
+
+            long long val = abs(left - right);
             if (val < mini) {
                 mini = val;
                 ans = i;
