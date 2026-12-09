@@ -11,23 +11,21 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode* root, vector<int>& ans) {
+    void inorder(TreeNode* root, long long& last, bool& ans) {
         if (root == NULL) return;
 
-        inorder(root->left, ans);
-        ans.push_back(root->val);
-        inorder(root->right, ans);
+        inorder(root->left, last, ans);
+        if (root->val <= last) ans = false;
+        last = root->val;
+        if (ans) inorder(root->right, last, ans);
     }
     bool isValidBST(TreeNode* root) {
         TreeNode* curr = root;
-        vector<int> ans;
+        long long last = INT_MIN - 1LL;
+        bool ans = true;
 
-        inorder(root, ans);
+        inorder(root, last, ans);
 
-        for (int i = 1; i < ans.size(); i++) {
-            if (ans[i - 1] >= ans[i]) return false;
-        }
-
-        return true;
+        return ans;
     }
 };
