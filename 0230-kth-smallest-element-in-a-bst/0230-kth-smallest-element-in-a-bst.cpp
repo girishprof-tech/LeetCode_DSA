@@ -11,24 +11,33 @@
  */
 class Solution {
 public:
-    bool found = false;
-    int cnt = 0;
-    int ans = 0;
+    int kthSmallest(TreeNode* root, int k) {
+        TreeNode* curr = root;
+        int cnt = 0, ans = 0;
 
-    void inorder(TreeNode* root, int k) {
-        if (root == NULL) return;
-
-        inorder(root->left, k);
-        cnt++;
-        if (cnt == k) {
-            ans = root->val;
-            found = true;
+        while (curr != NULL) {
+            if (curr->left == NULL) {
+                cnt++;
+                if (cnt == k) ans = curr->val;
+                curr = curr->right;
+            }
+            else {
+                TreeNode* temp = curr->left;
+                while (temp->right != NULL && temp->right != curr) temp = temp->right;
+                
+                if (temp->right == NULL) {
+                    temp->right = curr;
+                    curr = curr->left;
+                }
+                else {
+                    temp->right = NULL;
+                    cnt++;
+                    if (cnt == k) ans = curr->val;
+                    curr = curr->right;
+                }
+            }
         }
 
-        if (!found) inorder(root->right, k);
-    }
-    int kthSmallest(TreeNode* root, int k) {
-        inorder(root, k);
         return ans;
     }
 };
