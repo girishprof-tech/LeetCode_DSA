@@ -11,21 +11,18 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode* root, long long& last, bool& ans) {
+    long long last = INT_MIN - 1LL;
+    bool ans = true;
+    void inorder(TreeNode* root) {
         if (root == NULL) return;
 
-        inorder(root->left, last, ans);
+        inorder(root->left);
         if (root->val <= last) ans = false;
         last = root->val;
-        if (ans) inorder(root->right, last, ans);
+        inorder(root->right);
     }
     bool isValidBST(TreeNode* root) {
-        TreeNode* curr = root;
-        long long last = INT_MIN - 1LL;
-        bool ans = true;
-
-        inorder(root, last, ans);
-
+        inorder(root);
         return ans;
     }
 };
