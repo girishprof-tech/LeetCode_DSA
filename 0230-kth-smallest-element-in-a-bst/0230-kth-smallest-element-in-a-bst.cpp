@@ -11,22 +11,24 @@
  */
 class Solution {
 public:
-    int nodes(TreeNode* root) {
-        if (root == NULL) return 0;
-        return 1 + nodes(root->left) + nodes(root->right);
+    bool found = false;
+    int cnt = 0;
+    int ans = 0;
+
+    void inorder(TreeNode* root, int k) {
+        if (root == NULL) return;
+
+        inorder(root->left, k);
+        cnt++;
+        if (cnt == k) {
+            ans = root->val;
+            found = true;
+        }
+
+        if (!found) inorder(root->right, k);
     }
     int kthSmallest(TreeNode* root, int k) {
-        if (root == NULL) return -1;
-
-        int cnt = 1 + nodes(root->left);
-
-        if (cnt == k) {
-            return root->val;
-        }
-        else if (cnt > k) {
-            return kthSmallest(root->left, k);
-        }
-        
-        return kthSmallest(root->right, k - cnt);
+        inorder(root, k);
+        return ans;
     }
 };
