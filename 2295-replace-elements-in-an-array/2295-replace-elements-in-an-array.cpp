@@ -4,15 +4,15 @@ public:
         int n = nums.size();
         int m = operations.size();
 
-        vector<int> hash(1000001);
+        unordered_map<int, int> mpp;
         for (int i = 0; i < n; i++) {
-            hash[nums[i]] = i;
+            mpp[nums[i]] = i;
         }
 
         for (auto& op : operations) {
-            int idx = hash[op[0]];
+            int idx = mpp[op[0]];
             nums[idx] = op[1];
-            hash[op[1]] = idx;
+            mpp[op[1]] = idx;
         }
 
         return nums;
