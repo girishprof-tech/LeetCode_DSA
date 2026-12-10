@@ -12,7 +12,6 @@ public:
         for (auto& op : operations) {
             int idx = mpp[op[0]];
             nums[idx] = op[1];
-            mpp.erase(op[0]);
             mpp[op[1]] = idx;
         }
 
