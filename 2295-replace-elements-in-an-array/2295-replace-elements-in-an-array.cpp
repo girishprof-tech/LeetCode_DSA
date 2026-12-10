@@ -9,9 +9,11 @@ public:
             mpp[nums[i]] = i;
         }
 
-        for (int i = 0; i < m; i++) {
-            nums[mpp[operations[i][0]]] = operations[i][1];
-            mpp[operations[i][1]] = mpp[operations[i][0]];
+        for (auto& op : operations) {
+            int idx = mpp[op[0]];
+            nums[idx] = op[1];
+            mpp.erase(op[0]);
+            mpp[op[1]] = idx;
         }
 
         return nums;
