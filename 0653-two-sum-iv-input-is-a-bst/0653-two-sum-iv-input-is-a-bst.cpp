@@ -11,24 +11,19 @@
  */
 class Solution {
 public:
-    bool findTarget(TreeNode* root, int k) {
-        unordered_set<int> st;
-
-        queue<TreeNode*> q;
-        q.push(root);
+    bool helper(unordered_set<int>& st, TreeNode* root, int k) {
+        if (root == nullptr) return false;
         
-        while (!q.empty()) {
-            TreeNode* node = q.front();
-            q.pop();
+        if (st.find(root->val) != st.end()) return true;
+        st.insert(k - root->val);
 
-            if (st.find(node->val) != st.end()) return true;
-
-            st.insert(k - node->val);
-
-            if (node->left) q.push(node->left);
-            if (node->right) q.push(node->right);
-        }
+        if (helper(st, root->left, k)) return true;
+        if (helper(st, root->right, k)) return true;
 
         return false;
+    }
+    bool findTarget(TreeNode* root, int k) {
+        unordered_set<int> st;
+        return helper(st, root, k);
     }
 };
