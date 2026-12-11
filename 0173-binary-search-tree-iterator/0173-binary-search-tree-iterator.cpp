@@ -14,10 +14,9 @@ class BSTIterator {
 
 public:
     BSTIterator(TreeNode* root) {
-        st.push(root);
-        while (root->left) {
-            root = root->left;
+        while (root) {
             st.push(root);
+            root = root->left;
         }
     }
     
@@ -27,10 +26,9 @@ public:
 
         if (node->right) {
             TreeNode* curr = node->right;
-            st.push(curr);
-            while (curr->left) {
-                curr = curr->left;
+            while (curr) {
                 st.push(curr);
+                curr = curr->left;
             }
         }
 
@@ -38,7 +36,7 @@ public:
     }
     
     bool hasNext() {
-        return st.empty() == false;
+        return !st.empty();
     }
 };
 
