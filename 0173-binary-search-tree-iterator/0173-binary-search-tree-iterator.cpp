@@ -14,29 +14,27 @@ class BSTIterator {
 
 public:
     BSTIterator(TreeNode* root) {
-        while (root) {
-            st.push(root);
-            root = root->left;
-        }
+        helper(root);
     }
     
     int next() {
         TreeNode* node = st.top();
         st.pop();
 
-        if (node->right) {
-            TreeNode* curr = node->right;
-            while (curr) {
-                st.push(curr);
-                curr = curr->left;
-            }
-        }
+        helper(node->right);
 
         return node->val;
     }
     
     bool hasNext() {
         return !st.empty();
+    }
+
+    void helper(TreeNode* root) {
+        while (root) {
+            st.push(root);
+            root = root->left;
+        }
     }
 };
 
