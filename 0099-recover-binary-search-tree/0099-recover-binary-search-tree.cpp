@@ -11,37 +11,26 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode* root, vector<TreeNode*>& arr) {
+    void inorder(TreeNode* root, TreeNode* &first, TreeNode* &second, TreeNode* &last) {
         if (root == NULL) return;
 
-        inorder(root->left, arr);
-        arr.push_back(root);
-        inorder(root->right, arr);
+        inorder(root->left, first, second, last);
+
+        if (root->val < last->val) {
+            if (!first) first = last;
+            second = root;
+        }
+
+        last = root;
+
+        inorder(root->right, first, second, last);
     }
     void recoverTree(TreeNode* root) {
-        vector<TreeNode*> arr;
-        inorder(root, arr);
-        int n = arr.size();
+        TreeNode* first = NULL;
+        TreeNode* second = NULL;
+        TreeNode* last = new TreeNode(INT_MIN);
 
-        TreeNode* first = nullptr;
-        TreeNode* second = nullptr;
-
-        for (int i = 0; i < n; i++) {
-            if (i == 0) {
-                if (arr[i]->val > arr[i + 1]->val) first = arr[i];
-            }
-            else if (i == n - 1) {
-                if (arr[i]->val < arr[i - 1]->val) second = arr[i];
-            }
-            else {
-                int a = arr[i - 1]->val;
-                int b = arr[i]->val;
-                int c = arr[i + 1]->val;
-
-                if (!first && a < b && c < b) first = arr[i];
-                if (b < a && b < c) second = arr[i];
-            }
-        }
+        inorder(root, first, second, last);
 
         swap(first->val, second->val);
     }
