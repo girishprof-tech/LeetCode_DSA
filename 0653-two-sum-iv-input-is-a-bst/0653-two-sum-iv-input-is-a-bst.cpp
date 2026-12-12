@@ -10,86 +10,55 @@
  * };
  */
 class BSTIterator {
-    stack<TreeNode*> front;
-    stack<TreeNode*> back;
+    stack<TreeNode*> st;
+    bool reverse = false;
 
 public:
-    BSTIterator(TreeNode* root) {
-        TreeNode* curr = root;
-        while (curr) {
-            front.push(curr);
-            curr = curr->left;
-        }
-
-        curr = root;
-        while (curr) {
-            back.push(curr);
-            curr = curr->right;
-        }
+    BSTIterator(TreeNode* root, bool rev) {
+        reverse = rev;
+        pushAll(root);
     }
 
-    int left() {
-        return front.top()->val;
-    }
-
-    int right() {
-        return back.top()->val;
+    void pushAll(TreeNode* root) {
+        while (root) {
+            st.push(root);
+            if (reverse) root = root->right;
+            else root = root->left;
+        }
     }
 
     int next() {
-        TreeNode* node = front.top();
-        front.pop();
+        TreeNode* node = st.top();
+        st.pop();
 
-        if (node->right) {
-            TreeNode* temp = node->right;
-            while (temp) {
-                front.push(temp);
-                temp = temp->left;
-            }
+        if (!reverse) {
+            pushAll(node->right);
+        }
+        else {
+            pushAll(node->left);
         }
         
         return node->val;
     }
 
-    int before() {
-        TreeNode* node = back.top();
-        back.pop();
-
-        if (node->left) {
-            TreeNode* temp = node->left;
-            while (temp) {
-                back.push(temp);
-                temp = temp->right;
-            }
-        }
-
-        return node->val;
-    }
-
     bool hasNext() {
-        return !front.empty();
-    }
-
-    bool hasBefore() {
-        return !back.empty();
+        return !st.empty();
     }
 };
 
 class Solution {
 public:
     bool findTarget(TreeNode* root, int k) {
-        BSTIterator it(root);
+        BSTIterator l(root, false);
+        BSTIterator r(root, true);
 
-        while (it.left() < it.right()) {
-            if (it.left() + it.right() < k) {
-                it.next();
-            }
-            else if (it.left() + it.right() > k) {
-                it.before();
-            }
-            else {
-                return true;
-            }
+        int i = l.next();
+        int j = r.next();
+
+        while (i < j) {
+            if (i + j > k) j = r.next();
+            else if (i + j < k) i = l.next();
+            else return true;
         }
 
         return false;
