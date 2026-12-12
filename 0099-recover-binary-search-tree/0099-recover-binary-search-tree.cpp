@@ -11,26 +11,40 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode* root, TreeNode* &first, TreeNode* &second, TreeNode* &last) {
-        if (root == NULL) return;
-
-        inorder(root->left, first, second, last);
-
-        if (root->val < last->val) {
-            if (!first) first = last;
-            second = root;
-        }
-
-        last = root;
-
-        inorder(root->right, first, second, last);
-    }
     void recoverTree(TreeNode* root) {
         TreeNode* first = NULL;
         TreeNode* second = NULL;
         TreeNode* last = new TreeNode(INT_MIN);
+        TreeNode* curr = root;
 
-        inorder(root, first, second, last);
+        while (curr) {
+            if (curr->left == NULL) {
+                if (curr->val < last->val) {
+                    if (first == NULL) first = last;
+                    second = curr;
+                }
+                last = curr;
+                curr = curr->right;
+            }
+            else {
+                TreeNode* temp = curr->left;
+                while (temp->right != NULL && temp->right != curr) temp = temp->right;
+
+                if (temp->right == NULL) {
+                    temp->right = curr;
+                    curr = curr->left;
+                }
+                else {
+                    temp->right = NULL;
+                    if (curr->val < last->val) {
+                        if (first == NULL) first = last;
+                        second = curr;
+                    }
+                    last = curr;
+                    curr = curr->right;
+                }
+            }
+        }
 
         swap(first->val, second->val);
     }
