@@ -9,21 +9,89 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
+class BSTIterator {
+    stack<TreeNode*> front;
+    stack<TreeNode*> back;
+
+public:
+    BSTIterator(TreeNode* root) {
+        TreeNode* curr = root;
+        while (curr) {
+            front.push(curr);
+            curr = curr->left;
+        }
+
+        curr = root;
+        while (curr) {
+            back.push(curr);
+            curr = curr->right;
+        }
+    }
+
+    int left() {
+        return front.top()->val;
+    }
+
+    int right() {
+        return back.top()->val;
+    }
+
+    int next() {
+        TreeNode* node = front.top();
+        front.pop();
+
+        if (node->right) {
+            TreeNode* temp = node->right;
+            while (temp) {
+                front.push(temp);
+                temp = temp->left;
+            }
+        }
+        
+        return node->val;
+    }
+
+    int before() {
+        TreeNode* node = back.top();
+        back.pop();
+
+        if (node->left) {
+            TreeNode* temp = node->left;
+            while (temp) {
+                back.push(temp);
+                temp = temp->right;
+            }
+        }
+
+        return node->val;
+    }
+
+    bool hasNext() {
+        return !front.empty();
+    }
+
+    bool hasBefore() {
+        return !back.empty();
+    }
+};
+
 class Solution {
 public:
-    bool helper(unordered_set<int>& st, TreeNode* root, int k) {
-        if (root == nullptr) return false;
-        
-        if (st.find(root->val) != st.end()) return true;
-        st.insert(k - root->val);
+    bool findTarget(TreeNode* root, int k) {
+        BSTIterator it(root);
 
-        if (helper(st, root->left, k)) return true;
-        if (helper(st, root->right, k)) return true;
+        while (it.left() < it.right()) {
+            if (it.left() + it.right() < k) {
+                it.next();
+            }
+            else if (it.left() + it.right() > k) {
+                it.before();
+            }
+            else {
+                return true;
+            }
+        }
 
         return false;
-    }
-    bool findTarget(TreeNode* root, int k) {
-        unordered_set<int> st;
-        return helper(st, root, k);
     }
 };
