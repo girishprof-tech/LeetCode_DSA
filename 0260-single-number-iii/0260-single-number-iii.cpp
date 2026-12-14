@@ -1,19 +1,20 @@
 class Solution {
 public:
     vector<int> singleNumber(vector<int>& nums) {
-        int n = nums.size();
-        sort(nums.begin(), nums.end());
-        vector<int> ans;
+        int num = 0;
+        for (int i : nums) {
+            num ^= i;
+        }
+        
+        if (num != INT_MIN) num = (num & (num - 1)) ^ num;
 
-        if (nums[0] != nums[1]) ans.push_back(nums[0]);
-        if (nums[n - 1] != nums[n - 2]) ans.push_back(nums[n - 1]);
-
-        for (int i = 1; i < n - 1; i++) {
-            if (nums[i - 1] != nums[i] && nums[i + 1] != nums[i]) ans.push_back(nums[i]);
-
-            if (ans.size() == 2) break;
+        int first = 0, second = 0;
+        
+        for (int n : nums) {
+            if (n & num) first ^= n;
+            else second ^= n;
         }
 
-        return ans;
+        return {first, second};
     }
 };
