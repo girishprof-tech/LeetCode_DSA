@@ -1,14 +1,13 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int n = nums.size();
-        if (n == 1) return nums[0];
-        sort(nums.begin(), nums.end());
+        int ones = 0, twos = 0;
 
-        for (int i = 1; i < n; i+=3) {
-            if (nums[i] != nums[i - 1]) return nums[i - 1];
+        for (int i = 0; i < nums.size(); i++) {
+            ones = (ones ^ nums[i]) & ~twos;
+            twos = (twos ^ nums[i]) & ~ones;
         }
 
-        return nums[n - 1];
+        return ones;
     }
 };
