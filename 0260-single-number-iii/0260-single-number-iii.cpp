@@ -5,8 +5,8 @@ public:
         for (int i : nums) {
             num ^= i;
         }
-        
-        if (num != INT_MIN) num = (num & (num - 1)) ^ num;
+
+        if (num != INT_MIN) num = num & -num;
 
         int first = 0, second = 0;
         
