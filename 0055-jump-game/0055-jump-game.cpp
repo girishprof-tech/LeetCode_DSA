@@ -4,23 +4,18 @@ public:
         int n = nums.size();
         if (n == 1) return true;
 
-        unordered_set<int> st;
-        for (int i = 0; i < n; i++) {
-            if (nums[i] == 0) st.insert(i);
-        }
+        for (int i = 0; i < n - 1; i++) {
 
-        if (st.empty()) return true;
+            if (nums[i] == 0) {
+                int id = i - 1;
 
-        for (auto id : st) {
-            if (id == n - 1) continue;
-            int i = id - 1;
+                while (id >= 0) {
+                    if (nums[id] > i - id) break;
+                    id--;
+                }
 
-            while (i >= 0) {
-                if (nums[i] > id - i) break;
-                i--;
+                if (id == -1) return false;
             }
-
-            if (i == -1) return false;
         }
 
         return true;
