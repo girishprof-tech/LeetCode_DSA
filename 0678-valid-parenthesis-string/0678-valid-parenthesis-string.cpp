@@ -1,28 +1,27 @@
 class Solution {
 public:
     bool checkValidString(string s) {
-        int minOpen = 0;
-        int maxOpen = 0;
+        int maxOpen = 0, minOpen = 0;
 
-        for (int i = 0; i < s.size(); i++) {
+        for (int i = 0; i < s.length(); i++) {
             if (s[i] == '(') {
-                minOpen++;
                 maxOpen++;
+                minOpen++;
             }
             else if (s[i] == ')') {
-                minOpen--;
                 maxOpen--;
+                minOpen--;
 
                 if (maxOpen < 0) return false;
             }
             else {
-                minOpen--;
                 maxOpen++;
+                minOpen--;
             }
-            
+
             if (minOpen < 0) minOpen = 0;
         }
-
+        
         return minOpen == 0;
     }
 };
