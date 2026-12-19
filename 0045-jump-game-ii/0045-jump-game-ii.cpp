@@ -4,7 +4,7 @@ public:
         int n = nums.size();
         if (n == 1) return 0;
 
-        unordered_map<int, int> mpp;
+        vector<int> mpp(n);
         mpp[0] = 0;
 
         int i = 0, j = 1;
