@@ -7,12 +7,10 @@ public:
         vector<int> mpp(n);
         mpp[0] = 0;
 
-        int i = 0, j = 1;
-        while (j < n) {
-            for (j; j < n && j <= i + nums[i]; j++) {
-                mpp[j] = i;
-            }
-            i++;
+        int i = 0;
+        for (int j = 1; j < n; j++) {
+            if (j <= i + nums[i]) mpp[j] = i;
+            else i++, j--;
         }
 
         int jumps = 0;
