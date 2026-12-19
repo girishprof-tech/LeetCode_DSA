@@ -4,20 +4,18 @@ public:
         int n = nums.size();
         if (n == 1) return 0;
 
-        vector<int> mpp(n);
-        mpp[0] = 0;
+        int i = 0, j = 0, jumps = 0;
+        int maxi = nums[i];
 
-        int i = 0;
-        for (int j = 1; j < n; j++) {
-            if (j <= i + nums[i]) mpp[j] = i;
-            else i++, j--;
-        }
+        while (j < n) {
+            int mx = 0;
 
-        int jumps = 0;
-        i = n - 1;
-        while (i) {
+            for (j; j <= maxi && j < n; j++) {
+                mx = max(mx, j + nums[j]);
+            }
+            
+            maxi = mx;
             jumps++;
-            i = mpp[i];
         }
 
         return jumps;
