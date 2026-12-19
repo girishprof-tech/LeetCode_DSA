@@ -2,34 +2,35 @@ class Solution {
 public:
     int candy(vector<int>& ratings) {
         int n = ratings.size();
+        int candies = 1;
 
-        vector<int> left(n);
-        left[0] = 1;
+        int i = 1;
+        int last = 1;
 
-        int lastCandies = 1;
-        for (int i = 1; i < n; i++) {
-            if (ratings[i] > ratings[i - 1]) {
-                lastCandies++;
-            }
-            else {
-                lastCandies = 1;
-            }
-
-            left[i] = lastCandies;
-        }
-
-        int candies = left[n - 1];
-        lastCandies = 1;
-
-        for (int i = n - 2; i >= 0; i--) {
-            if (ratings[i + 1] < ratings[i]) {
-                lastCandies++;
-            }
-            else {
-                lastCandies = 1;
+        while (i < n) {
+            while (i < n && ratings[i - 1] < ratings[i]) {
+                last++;
+                candies += last;
+                i++;
             }
 
-            candies += max(lastCandies, left[i]);
+            int corner = last;
+            last = 0;
+
+            while (i < n && ratings[i - 1] > ratings[i]) {
+                last++;
+                candies += last;
+                i++;
+            }
+
+            if (last + 1 > corner) candies += last + 1 - corner;
+
+            while (i < n && ratings[i - 1] == ratings[i]) {
+                candies++;
+                i++;
+            }
+
+            last = 1;
         }
 
         return candies;
