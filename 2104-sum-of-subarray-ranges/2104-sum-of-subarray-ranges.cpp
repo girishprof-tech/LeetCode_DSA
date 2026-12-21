@@ -2,42 +2,40 @@ class Solution {
 public:
     long long subArrayRanges(vector<int>& nums) {
         int n = nums.size();
-        
-        stack<int> st;
+
+        stack<int> st1;
         stack<int> st2;
-        vector<int> prevSmall(n), nextSmall(n), prevGreat(n), nextGreat(n);
+        vector<int> nextMax(n), prevMax(n), nextMin(n), prevMin(n);
 
         for (int i = 0; i < n; i++) {
-            while (!st.empty() && nums[st.top()] >= nums[i]) st.pop();
-            while (!st2.empty() && nums[st2.top()] <= nums[i]) st2.pop();
+            while (!st1.empty() && nums[i] >= nums[st1.top()]) st1.pop();
+            while (!st2.empty() && nums[i] <= nums[st2.top()]) st2.pop();
 
-            prevSmall[i] = st.empty() ? -1 : st.top();
-            prevGreat[i] = st2.empty() ? -1 : st2.top();
+            prevMax[i] = st1.empty() ? -1 : st1.top();
+            prevMin[i] = st2.empty() ? -1 : st2.top();
 
+            st1.push(i);
             st2.push(i);
-            st.push(i);
         }
 
-        while (!st.empty()) st.pop();
+        while (!st1.empty()) st1.pop();
         while (!st2.empty()) st2.pop();
 
         for (int i = n - 1; i >= 0; i--) {
-            while (!st.empty() && nums[st.top()] > nums[i]) st.pop();
-            while (!st2.empty() && nums[st2.top()] < nums[i]) st2.pop();
+            while (!st1.empty() && nums[i] > nums[st1.top()]) st1.pop();
+            while (!st2.empty() && nums[i] < nums[st2.top()]) st2.pop();
 
-            nextSmall[i] = st.empty() ? n : st.top();
-            nextGreat[i] = st2.empty() ? n : st2.top();
+            nextMax[i] = st1.empty() ? n : st1.top();
+            nextMin[i] = st2.empty() ? n : st2.top();
 
-            st.push(i);
+            st1.push(i);
             st2.push(i);
         }
 
-        long long maxi = 0;
-        long long mini = 0;
-
+        long long maxi = 0, mini = 0;
         for (int i = 0; i < n; i++) {
-            maxi += 1LL * (nextGreat[i] - i) * (i - prevGreat[i]) * nums[i];
-            mini += 1LL * (nextSmall[i] - i) * (i - prevSmall[i]) * nums[i];
+            maxi += 1LL * (nextMax[i] - i) * (i - prevMax[i]) * nums[i];
+            mini += 1LL * (nextMin[i] - i) * (i - prevMin[i]) * nums[i];
         }
 
         return maxi - mini;
