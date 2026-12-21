@@ -6,15 +6,15 @@ public:
 
         int maxLen = 1;
         int i = 0, j = 1;
-        unordered_map<char, int> mpp;
-        mpp[s[0]] = 0;
+        vector<int> hash(256, -1);
+        hash[s[i]] = i;
 
         while (j < n) {
-            if (mpp.count(s[j]) && (mpp[s[j]] >= i)) {
-                i = mpp[s[j]] + 1;
+            if (hash[s[j]] >= i) {
+                i = hash[s[j]] + 1;
             }
             
-            mpp[s[j]] = j;
+            hash[s[j]] = j;
             maxLen = max(maxLen, j - i + 1);
             j++;
         }
