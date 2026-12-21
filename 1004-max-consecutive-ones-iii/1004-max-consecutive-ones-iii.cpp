@@ -2,23 +2,21 @@ class Solution {
 public:
     int longestOnes(vector<int>& nums, int k) {
         int n = nums.size();
-        queue<int> q;
 
         int l = 0, maxLen = 0;
+        int zeroes = 0;
+
         for (int r = 0; r < n; r++) {
-            if (nums[r] == 0) {
-                if (k == 0) {
-                    l = r + 1;
-                }
-                else if (q.size() >= k) {
-                    l = q.front() + 1;
-                    q.pop();
-                    q.push(r);
-                }
-                else q.push(r);
+            if (nums[r] == 0) zeroes++;
+
+            while (zeroes > k) {
+                if (nums[l] == 0) zeroes--;
+                l++;
             }
 
-            maxLen = max(maxLen, r - l + 1);
+            if (zeroes <= k) {
+                maxLen = max(r - l + 1, maxLen);
+            }
         }
 
         return maxLen;
