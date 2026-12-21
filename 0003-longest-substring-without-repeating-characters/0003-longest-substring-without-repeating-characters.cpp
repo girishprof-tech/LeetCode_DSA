@@ -1,24 +1,28 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int n = s.size();
-        int mx = 0;
-        vector<int> hash(256, -1);
-        int l = 0, r = 0;
-        
-        while (r < n) {
-            if (hash[s[r]] != -1) {
-                if (hash[s[r]] >= l) {
-                    l = hash[s[r]] + 1;
+        int n = s.length();
+        if (n == 0) return 0;
+
+        int maxLen = 1;
+        int i = 0, j = 1;
+        unordered_set<char> st;
+        st.insert(s[i]);
+
+        while (j < n) {
+            if (st.count(s[j])) {
+                while (s[i] != s[j]) {
+                    st.erase(s[i]);
+                    i++;
                 }
+                i++;
             }
             
-            int len = r - l + 1;
-            hash[s[r]] = r;
-            r++;
-            mx = max(mx, len);
+            st.insert(s[j]);
+            maxLen = max(maxLen, j - i + 1);
+            j++;
         }
-    
-        return mx;
+
+        return maxLen;
     }
 };
