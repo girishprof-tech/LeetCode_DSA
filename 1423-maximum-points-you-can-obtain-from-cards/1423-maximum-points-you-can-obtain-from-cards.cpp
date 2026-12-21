@@ -3,25 +3,21 @@ public:
     int maxScore(vector<int>& cardPoints, int k) {
         int n = cardPoints.size();
 
-        int i = 0, j = 0;
-        int mn = 0;
-
-        while (j <= n - k - 1) {
-            mn += cardPoints[j];
-            j++;
+        int sum = 0;
+        for (int i = n - k; i < n; i++) {
+            sum += cardPoints[i];
         }
 
-        int sum = mn, total = mn;
+        int ans = sum;
+        int i = 0, j = n - k;
         while (j < n) {
-            total += cardPoints[j];
-            
-            sum += cardPoints[j];
-            sum -= cardPoints[i];
+            sum += cardPoints[i];
+            sum -= cardPoints[j];
             i++, j++;
 
-            mn = min(mn, sum);
+            ans = max(ans, sum);
         }
 
-        return total - mn;
+        return ans;
     }
 };
