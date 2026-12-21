@@ -6,19 +6,15 @@ public:
 
         int maxLen = 1;
         int i = 0, j = 1;
-        unordered_set<char> st;
-        st.insert(s[i]);
+        unordered_map<char, int> mpp;
+        mpp[s[0]] = 0;
 
         while (j < n) {
-            if (st.count(s[j])) {
-                while (s[i] != s[j]) {
-                    st.erase(s[i]);
-                    i++;
-                }
-                i++;
+            if (mpp.count(s[j]) && (mpp[s[j]] >= i)) {
+                i = mpp[s[j]] + 1;
             }
             
-            st.insert(s[j]);
+            mpp[s[j]] = j;
             maxLen = max(maxLen, j - i + 1);
             j++;
         }
