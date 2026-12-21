@@ -9,7 +9,7 @@ public:
         for (int r = 0; r < n; r++) {
             if (nums[r] == 0) zeroes++;
 
-            while (zeroes > k) {
+            if (zeroes > k) {
                 if (nums[l] == 0) zeroes--;
                 l++;
             }
