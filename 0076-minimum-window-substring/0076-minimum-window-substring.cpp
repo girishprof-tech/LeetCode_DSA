@@ -3,7 +3,7 @@ public:
     string minWindow(string s, string t) {
         int n = s.length();
 
-        vector<int> hash(256, 0);
+        unordered_map<char, int> hash;
         int minLen = INT_MAX, id = -1;
         int l = 0, cnt = 0;
 
@@ -27,7 +27,7 @@ public:
             }
         }
 
-        if (minLen == INT_MAX) return "";
+        if (id == -1) return "";
         return s.substr(id, minLen);
     }
 };
