@@ -3,45 +3,27 @@ public:
     string minWindow(string s, string t) {
         int n = s.length();
 
-        unordered_map<char, int> mpp;
-        for (char ch : t) {
-            mpp[ch]++;
+        vector<int> hash(256, 0);
+        int minLen = INT_MAX, id = -1;
+        int l = 0, cnt = 0;
+
+        for (int i = 0; i < t.length(); i++) {
+            hash[t[i]]++;
         }
 
-        unordered_map<char, int> freq;
-        int minLen = INT_MAX, id = -1;
-        int l = -1, cnt = mpp.size();
-
         for (int r = 0; r < n; r++) {
-            freq[s[r]]++;
+            if (hash[s[r]] > 0) cnt++;
+            hash[s[r]]--;
 
-            if (mpp.count(s[r])) {
-                if (l == -1) l = r;
-
-                if (freq[s[r]] == mpp[s[r]]) cnt--;
-                else if ((freq[s[r]] > mpp[s[r]]) && (s[l] == s[r])) {
-                    while (l <= r && ((!mpp.count(s[l])) || (freq[s[l]] - 1 >= mpp[s[l]]))) {
-                        freq[s[l]]--;
-                        l++;
-                    }
-                }
-            }
-
-            if (cnt == 0) {
+            while (cnt == t.length()) {
                 if (minLen > r - l + 1) {
                     minLen = r - l + 1;
                     id = l;
                 }
-
-                freq[s[l]]--;
-                if (freq[s[l]] < mpp[s[l]]) cnt++;
+                
+                hash[s[l]]++;
+                if (hash[s[l]] > 0) cnt--;
                 l++;
-
-                while (l <= r && ((!mpp.count(s[l])) || (freq[s[l]] - 1 >= mpp[s[l]]))) {
-                    freq[s[l]]--;
-                    l++;
-                }
-
             }
         }
 
