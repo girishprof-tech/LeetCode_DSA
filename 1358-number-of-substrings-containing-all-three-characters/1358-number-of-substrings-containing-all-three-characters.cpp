@@ -2,22 +2,28 @@ class Solution {
 public:
     int numberOfSubstrings(string s) {
         int n = s.length();
+        int a = 0, b = 0, c = 0;
         int ans = 0;
+        int i = 0, j = 0;
 
-        int a = -1, b = -1, c = -1;
+        while (j < n) {
+            if (s[j] == 'a') a++;
+            else if (s[j] == 'b') b++;
+            else c++;
 
-        int i = 0;
+            if (a && b && c) {
 
-        for (int j = 0; j < n; j++) {
-            if (s[j] == 'a') a = j;
-            else if (s[j] == 'b') b = j;
-            else c = j;
+                while (a && b && c) {
+                    if (s[i] == 'a') a--;
+                    else if (s[i] == 'b') b--;
+                    else c--;
 
-            int mn = min(a, min(b, c));
-
-            if (mn != -1) {
-                ans += mn + 1;
+                    ans += n - j;
+                    i++;
+                }
             }
+
+            j++;
         }
 
         return ans;
