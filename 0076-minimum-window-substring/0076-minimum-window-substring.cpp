@@ -17,11 +17,9 @@ public:
 
             if (mpp.count(s[r])) {
                 if (l == -1) l = r;
-                
+
                 if (freq[s[r]] == mpp[s[r]]) cnt--;
                 else if ((freq[s[r]] > mpp[s[r]]) && (s[l] == s[r])) {
-                    freq[s[l]]--;
-                    l++;
                     while (l <= r && ((!mpp.count(s[l])) || (freq[s[l]] - 1 >= mpp[s[l]]))) {
                         freq[s[l]]--;
                         l++;
