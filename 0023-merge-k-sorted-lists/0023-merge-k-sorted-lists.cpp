@@ -8,45 +8,38 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+
+struct Compare {
+    bool operator()(ListNode* a, ListNode* b) {
+        return a->val > b->val;
+    }
+};
+
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         int n = lists.size();
-        if (n == 0) return nullptr;
+        priority_queue<ListNode*, vector<ListNode*>, Compare> pq;
 
-        ListNode* head;
-        int i = 0;
-        while (i < n && !lists[i]) i++;
-        head = i == n ? nullptr : lists[i];
-        i++;
+        for (int i = 0; i < n; i++) {
+            if (lists[i]) pq.push(lists[i]);
+        }
 
-        for (i; i < n; i++) {
-            ListNode* l = head;
-            ListNode* prev = l;
-            ListNode* r = lists[i];
+        if (pq.empty()) return nullptr;
 
-            while (l && r) {
-                if (l->val <= r->val) {
-                    prev = l;
-                    l = l->next;
-                }
-                else {
-                    ListNode* temp = r;
-                    r = r->next;
-                    if (l == head) {
-                        head = temp;
-                    }
-                    else {
-                        prev->next = temp;
-                    }
-                    prev = temp;
-                    temp->next = l;
-                }
-            }
+        ListNode* head = pq.top();
+        pq.pop();
+        if (head->next) pq.push(head->next);
+        ListNode* curr = head;
 
-            if (r) {
-                prev->next = r;
-            }
+        while (!pq.empty()) {
+            ListNode* temp = pq.top();
+            pq.pop();
+
+            curr->next = temp;
+            curr = temp;
+
+            if (curr->next) pq.push(curr->next);
         }
 
         return head;
