@@ -3,20 +3,22 @@ public:
     vector<int> arrayRankTransform(vector<int>& arr) {
         int n = arr.size();
         vector<int> ans(n);
-
-        map<int, int> mpp;
-        for (int i = 0; i < n; i++) {
-            mpp[arr[i]] = 0;
-        }
-
-        int rank = 1;
-        for (auto it : mpp) {
-            mpp[it.first] = rank;
-            rank++;
-        }
+        vector<pair<int, int>> p(n);
 
         for (int i = 0; i < n; i++) {
-            ans[i] = mpp[arr[i]];
+            p[i] = {arr[i], i};
+        }
+
+        sort(p.begin(), p.end());
+
+        int rank = 0, last = INT_MIN;
+        for (int i = 0; i < n; i++) {
+            if (last != p[i].first) {
+                rank++;
+                last = p[i].first;
+            }
+
+            ans[p[i].second] = rank;
         }
 
         return ans;
