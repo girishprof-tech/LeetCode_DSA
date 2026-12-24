@@ -6,14 +6,7 @@ public:
     KthLargest(int k, vector<int>& nums) {
         this->k = k;
         for (int i = 0; i < nums.size(); i++) {
-            if (pq.size() == k) {
-                if (pq.top() < nums[i]) {
-                    pq.pop();
-                    pq.push(nums[i]);
-                }
-            } else {
-                pq.push(nums[i]);
-            }
+            add(nums[i]);
         }
     }
 
