@@ -1,24 +1,29 @@
+struct Compare {
+    bool operator()(pair<int, int> a, pair<int, int> b) {
+        return a > b;
+    }
+};
+
 class Solution {
 public:
     vector<int> arrayRankTransform(vector<int>& arr) {
         int n = arr.size();
         vector<int> ans(n);
-        vector<pair<int, int>> p(n);
+        priority_queue<pair<int, int>, vector<pair<int, int>>, Compare> pq;
 
         for (int i = 0; i < n; i++) {
-            p[i] = {arr[i], i};
+            pq.push({arr[i], i});
         }
-
-        sort(p.begin(), p.end());
 
         int rank = 0, last = INT_MIN;
         for (int i = 0; i < n; i++) {
-            if (last != p[i].first) {
+            if (last != pq.top().first) {
                 rank++;
-                last = p[i].first;
+                last = pq.top().first;
             }
 
-            ans[p[i].second] = rank;
+            ans[pq.top().second] = rank;
+            pq.pop();
         }
 
         return ans;
