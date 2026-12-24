@@ -13,7 +13,6 @@ public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         int n = lists.size();
         if (n == 0) return nullptr;
-        priority_queue<int, vector<int>, greater<int>> pq;
 
         ListNode* head;
         int i = 0;
