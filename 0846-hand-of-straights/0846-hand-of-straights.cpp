@@ -14,15 +14,15 @@ public:
             pq.push(it.first);
         }
 
+        vector<int> temp;
         while (!mpp.empty()) {
             int last = -1;
-            vector<int> temp;
+            temp.clear();
 
             for (int i = 0; i < groupSize; i++) {
                 mpp[pq.top()]--;
 
-                if (last == -1) last = pq.top();
-                else if (pq.top() != last + 1) return false;
+                if (last != -1 && pq.top() != last + 1) return false;
 
                 if (mpp[pq.top()] == 0) mpp.erase(pq.top());
                 else temp.push_back(pq.top());
