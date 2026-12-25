@@ -22,15 +22,14 @@ public:
         priority_queue<pair<int, int>> pq;
         int size = posts[userId].size();
         int maxi = max(0, size - 10);
-        for (int i = posts[userId].size() - 1; i >= maxi; i--) {
+        for (int i = size - 1; i >= maxi; i--) {
             pq.push(posts[userId][i]);
         }
 
         for (int user : follows[userId]) {
-            size = posts[user].size();
-            maxi = max(0, size - 10);
+            maxi = max(0, (int)posts[user].size() - 10);
 
-            for (int j = posts[user].size() - 1; j >= maxi; j--) {
+            for (int j = (int)posts[user].size() - 1; j >= maxi; j--) {
                 pq.push(posts[user][j]);
             }
         }
