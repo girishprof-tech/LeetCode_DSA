@@ -9,30 +9,24 @@ public:
             mpp[hand[i]]++;
         }
 
-        priority_queue<int, vector<int>, greater<int>> pq;
-        for (auto it : mpp) {
-            pq.push(it.first);
-        }
+        for (auto& [x, freq] : mpp) {
+            if (mpp.find(x - 1) != mpp.end()) continue;
 
-        vector<int> temp;
-        while (!mpp.empty()) {
-            int last = -1;
-            temp.clear();
+            int start = x;
+            while (mpp.find(start) != mpp.end()) {
+                int cnt = mpp[start];
 
-            for (int i = 0; i < groupSize; i++) {
-                mpp[pq.top()]--;
+                if (cnt > 0) {
+                    for (int i = 0; i < groupSize; i++) {
+                        auto it = mpp.find(start + i);
 
-                if (last != -1 && pq.top() != last + 1) return false;
+                        if (it == mpp.end() || it->second < cnt) return false;
+                        
+                        it->second -= cnt;
+                    }
+                }
 
-                if (mpp[pq.top()] == 0) mpp.erase(pq.top());
-                else temp.push_back(pq.top());
-
-                last = pq.top();
-                pq.pop();
-            }
-
-            for (int i : temp) {
-                pq.push(i);
+                start++;
             }
         }
 
