@@ -4,41 +4,41 @@ class Twitter {
     vector<vector<pair<int, int>>> posts;
 
 public:
-    Twitter() {
-        follows.reserve(501);
-        posts.reserve(501);
-        for (int i = 0; i < 501; i++) {
-            follows.push_back({});
-            posts.push_back({});
-        }
-    }
+    Twitter() : follows(501), posts(501) {}
     
     void postTweet(int userId, int tweetId) {
-        time++;
-        posts[userId].push_back({time, tweetId});
+        posts[userId].push_back({++time, tweetId});
     }
     
     vector<int> getNewsFeed(int userId) {
-        priority_queue<pair<int, int>> pq;
-        int size = posts[userId].size();
-        int maxi = max(0, size - 10);
-        for (int i = size - 1; i >= maxi; i--) {
-            pq.push(posts[userId][i]);
-        }
+        // tuple = {time, userId, index of the posts vector}
+        priority_queue<tuple<int, int, int>> pq;
 
-        for (int user : follows[userId]) {
-            maxi = max(0, (int)posts[user].size() - 10);
+        auto addUser = [&](int user) {
+            int idx = (int)posts[user].size() - 1;
 
-            for (int j = (int)posts[user].size() - 1; j >= maxi; j--) {
-                pq.push(posts[user][j]);
+            if (idx >= 0) {
+                pq.push({posts[user][idx].first, user, idx});
             }
+        };
+
+        addUser(userId);
+
+        for (int f : follows[userId]) {
+            addUser(f);
         }
 
-        size = min(10, (int)pq.size());
-        vector<int> ans(size);
-        for (int i = 0; i < size; i++) {
-            ans[i] = pq.top().second;
+        vector<int> ans;
+
+        while (!pq.empty() && ans.size() < 10) {
+            auto [t, user, i] = pq.top();
             pq.pop();
+
+            ans.push_back(posts[user][i].second);
+
+            if (i >= 1) {
+                pq.push({posts[user][i - 1].first, user, i - 1});
+            }
         }
 
         return ans;
