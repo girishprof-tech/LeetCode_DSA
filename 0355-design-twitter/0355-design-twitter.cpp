@@ -2,17 +2,14 @@ class Twitter {
     int time = 0;
     vector<vector<int>> follows;
     vector<vector<pair<int, int>>> posts;
-    vector<vector<int>> feeds;
 
 public:
     Twitter() {
         follows.reserve(501);
         posts.reserve(501);
-        feeds.reserve(501);
         for (int i = 0; i < 501; i++) {
             follows.push_back({});
             posts.push_back({});
-            feeds.push_back({});
         }
     }
     
