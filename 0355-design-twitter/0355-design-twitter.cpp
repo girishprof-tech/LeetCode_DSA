@@ -1,6 +1,6 @@
 class Twitter {
     int time = 0;
-    vector<vector<int>> follows;
+    vector<unordered_set<int>> follows;
     vector<vector<pair<int, int>>> posts;
 
 public:
@@ -26,8 +26,7 @@ public:
             pq.push(posts[userId][i]);
         }
 
-        for (int i = 0; i < follows[userId].size(); i++) {
-            int user = follows[userId][i];
+        for (int user : follows[userId]) {
             size = posts[user].size();
             maxi = max(0, size - 10);
 
@@ -47,21 +46,11 @@ public:
     }
     
     void follow(int followerId, int followeeId) {
-        for (int i = 0; i < follows[followerId].size(); i++) {
-            if (follows[followerId][i] == followeeId) {
-                return;
-            }
-        }
-        follows[followerId].push_back(followeeId);
+        follows[followerId].insert(followeeId);
     }
     
     void unfollow(int followerId, int followeeId) {
-        for (int i = 0; i < follows[followerId].size(); i++) {
-            if (follows[followerId][i] == followeeId) {
-                follows[followerId].erase(follows[followerId].begin() + i);
-                return;
-            }
-        }
+        follows[followerId].erase(followeeId);
     }
 };
 
