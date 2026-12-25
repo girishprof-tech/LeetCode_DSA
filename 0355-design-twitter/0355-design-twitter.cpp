@@ -1,17 +1,15 @@
 class Twitter {
     int time = 0;
-    vector<unordered_set<int>> follows;
-    vector<vector<pair<int, int>>> posts;
+    unordered_map<int, unordered_set<int>> follows;
+    unordered_map<int, vector<pair<int, int>>> posts;
 
 public:
-    Twitter() : follows(501), posts(501) {}
-    
     void postTweet(int userId, int tweetId) {
         posts[userId].push_back({++time, tweetId});
     }
     
     vector<int> getNewsFeed(int userId) {
-        // tuple = {time, userId, index of the posts vector}
+        // tuple = {time, userId, index of the posts map}
         priority_queue<tuple<int, int, int>> pq;
 
         auto addUser = [&](int user) {
