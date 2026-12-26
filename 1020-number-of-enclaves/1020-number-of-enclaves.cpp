@@ -1,30 +1,38 @@
 class Solution {
 public:
-    void recr(vector<vector<int>>& grid, int r, int c) {
-        if (grid[r][c] == 0) return;
-        grid[r][c] = 0;
-
-        if (r > 0) recr(grid, r - 1, c);
-        if (r + 1 < grid.size()) recr(grid, r + 1, c);
-        if (c > 0) recr(grid, r, c - 1);
-        if (c + 1 < grid[0].size()) recr(grid, r, c + 1);
-    }
     int numEnclaves(vector<vector<int>>& grid) {
         int m = grid.size(), n = grid[0].size();
-        vector<pair<int, int>> edges;
+        queue<pair<int, int>> q;
 
         for (int j = 0; j < n; j++) {
-            if (grid[0][j] == 1) edges.push_back({0, j});
-            if (grid[m - 1][j] == 1) edges.push_back({m - 1, j});
+            if (grid[0][j] == 1) q.push({0, j});
+            if (grid[m - 1][j] == 1) q.push({m - 1, j});
         }
 
         for (int i = 1; i < m - 1; i++) {
-            if (grid[i][0] == 1) edges.push_back({i, 0});
-            if (grid[i][n - 1] == 1) edges.push_back({i , n - 1});
+            if (grid[i][0] == 1) q.push({i, 0});
+            if (grid[i][n - 1] == 1) q.push({i , n - 1});
         }
+        
+        int delrow[] = {-1, 0, +1, 0};
+        int delcol[] = {0, -1, 0, +1};
 
-        for (int i = 0; i < edges.size(); i++) {
-            recr(grid, edges[i].first, edges[i].second);
+        while (!q.empty()) {
+            int row = q.front().first;
+            int col = q.front().second;
+            q.pop();
+
+            if (grid[row][col] == 0) continue;
+            grid[row][col] = 0;
+
+            for (int i = 0; i < 4; i++) {
+                int nrow = row + delrow[i];
+                int ncol = col + delcol[i];
+
+                if (nrow >= 0 && nrow < m && ncol >= 0 && ncol < n && grid[nrow][ncol] == 1) {
+                    q.push({nrow, ncol});
+                }
+            }
         }
 
         int cnt = 0;
