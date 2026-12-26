@@ -10,24 +10,19 @@ public:
         }
 
         vector<vector<int>> buckets(n);
-        int id = -1;
 
         for (auto it : mpp) {
             buckets[it.second - 1].push_back(it.first);
-            if (it.second - 1 > id) id = it.second - 1; 
         }
 
-        while (ans.size() < k) {
-            int size = min(k - (int)ans.size(), (int)buckets[id].size());
-            if (size == 0) {
-                id--;
-                continue;
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = 0; j < buckets[i].size(); j++) {
+                ans.push_back(buckets[i][j]);
+
+                if (ans.size() >= k) break;
             }
 
-            for (int i = 0; i < size; i++) {
-                ans.push_back(buckets[id][i]);
-            }
-            id--;
+            if (ans.size() >= k) break;
         }
 
         return ans;
