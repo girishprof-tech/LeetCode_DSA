@@ -2,10 +2,11 @@ class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
         int n=bulbs.size();
-        int hash[100] = {0};
-        for (int i=0; i<n; i++){
-            if (hash[bulbs[i]-1] == 0) hash[bulbs[i]-1] = 1;
-            else hash[bulbs[i]-1] = 0;
+
+        bool hash[100] = {false};
+
+        for (int x : bulbs){
+            hash[x-1] = !hash[x-1];
         }
 
         vector<int> ans;
