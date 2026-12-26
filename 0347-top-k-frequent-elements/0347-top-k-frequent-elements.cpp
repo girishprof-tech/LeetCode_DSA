@@ -2,25 +2,32 @@ class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
         int n = nums.size();
-        vector<int> ans(k);
+        vector<int> ans;
 
         unordered_map<int, int> mpp;
         for (int i = 0; i < n; i++) {
             mpp[nums[i]]++;
         }
 
-        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>> > pq;
-        for (auto it : mpp) {
-            pq.push({it.second, it.first});
+        vector<vector<int>> buckets(n);
+        int id = -1;
 
-            if (pq.size() > k) {
-                pq.pop();
-            }
+        for (auto it : mpp) {
+            buckets[it.second - 1].push_back(it.first);
+            if (it.second - 1 > id) id = it.second - 1; 
         }
 
-        for (int i = 0; i < k; i++) {
-            ans[i] = pq.top().second;
-            pq.pop();
+        while (ans.size() < k) {
+            int size = min(k - (int)ans.size(), (int)buckets[id].size());
+            if (size == 0) {
+                id--;
+                continue;
+            }
+
+            for (int i = 0; i < size; i++) {
+                ans.push_back(buckets[id][i]);
+            }
+            id--;
         }
 
         return ans;
