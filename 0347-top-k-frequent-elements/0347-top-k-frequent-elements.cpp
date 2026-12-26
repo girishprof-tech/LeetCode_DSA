@@ -19,10 +19,8 @@ public:
             for (int j = 0; j < buckets[i].size(); j++) {
                 ans.push_back(buckets[i][j]);
 
-                if (ans.size() >= k) break;
+                if (ans.size() >= k) return ans;
             }
-
-            if (ans.size() >= k) break;
         }
 
         return ans;
