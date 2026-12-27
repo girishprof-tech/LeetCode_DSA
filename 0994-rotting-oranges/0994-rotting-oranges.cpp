@@ -2,9 +2,8 @@ class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
         int m = grid.size(), n = grid[0].size();
-
-        vector<vector<int>> time(m, vector<int>(n, INT_MAX));
         queue<tuple<int, int, int>> q;
+        vector<vector<int>> visited(m, vector<int>(n, 0));
         
         int delrow[] = {-1, 0, 1, 0};
         int delcol[] = {0, -1, 0, 1};
@@ -13,6 +12,7 @@ public:
             for (int j=0; j<n; j++) {
                 if (grid[i][j] == 2) {
                     q.push({i, j, 0});
+                    visited[i][j] = 1;
                 }
             }
         }
@@ -27,9 +27,9 @@ public:
                 int nrow = r + delrow[i];
                 int ncol = c + delcol[i];
 
-                if (nrow >= 0 && ncol >= 0 && nrow < m && ncol < n && grid[nrow][ncol] == 1 && time[nrow][ncol] > t + 1) {
+                if (nrow >= 0 && ncol >= 0 && nrow < m && ncol < n && grid[nrow][ncol] == 1 && !visited[nrow][ncol]) {
                     q.push({nrow, ncol, t + 1});
-                    time[nrow][ncol] = t + 1;
+                    visited[nrow][ncol] = 1;
                     ans = max(t + 1, ans);
                 }
             }
@@ -37,10 +37,7 @@ public:
 
         for (int i=0; i<m; i++) {
             for (int j=0; j<n; j++) {
-                if (grid[i][j] == 1 && time[i][j] == INT_MAX) {
-                    cout << i << " " << j << "\n";
-                    return -1;
-                }
+                if (grid[i][j] == 1 && !visited[i][j]) return -1;
             }
         }
 
