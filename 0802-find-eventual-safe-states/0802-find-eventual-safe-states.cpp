@@ -1,30 +1,31 @@
 class Solution {
 public:
-    bool dfs(vector<vector<int>>& graph, vector<int>& visited, vector<int>& dfsVisited, vector<int>& ans, int node) {
-        visited[node] = 1;
-        dfsVisited[node] = 1;
-        bool safe = true;
-
-        for (int neighbour : graph[node]) {
-            if (!visited[neighbour]) {
-                if (!dfs(graph, visited, dfsVisited, ans, neighbour)) safe = false;
-            }
-            else if (dfsVisited[neighbour]) {
-                safe = false; 
+    vector<int> eventualSafeNodes(vector<vector<int>>& adj) {
+        int n = adj.size();
+        vector<vector<int>> adj2(n);
+        for (int i = 0; i < n; i++) {
+            for (int a : adj[i]) {
+                adj2[a].push_back(i);
             }
         }
 
-        if (safe) dfsVisited[node] = 0, ans.push_back(node);
-        return safe;
-    }
-    vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
-        int n = graph.size();
-        vector<int> visited(n, 0), dfsVisited(n, 0);
+        vector<int> outdegree(n, 0);
         vector<int> ans;
+        queue<int> q;
 
         for (int i = 0; i < n; i++) {
-            if (!visited[i]) {
-                dfs(graph, visited, dfsVisited, ans, i);
+            outdegree[i] = adj[i].size();
+            if (outdegree[i] == 0) q.push(i);
+        }                              
+
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            ans.push_back(node);
+
+            for (int a : adj2[node]) {
+                outdegree[a]--;
+                if (outdegree[a] == 0) q.push(a);
             }
         }
 
