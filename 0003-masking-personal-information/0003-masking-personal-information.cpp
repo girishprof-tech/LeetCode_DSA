@@ -18,23 +18,14 @@ public:
             }
         }
         else {
-            int digits = 0;
-            for (int i = 0; i < n; i++) if (isdigit(s[i])) digits++;
+            string digits = "";
+            for (int i = 0; i < n; i++) if (isdigit(s[i])) digits += s[i];
 
-            int country = digits - 10;
-            string last = "";
-
-            int i = n - 1;
-            while (true) {
-                if (isdigit(s[i])) last += s[i];
-                if (last.size() == 4) break;
-                i--;
-            }
-            reverse(last.begin(), last.end());
-
+            int country = digits.size() - 10;
             if (country > 0) ans = "+" + string(country, '*') + "-";
+
             ans += "***-***-";
-            ans += last;
+            ans += digits.substr(digits.size() - 4);
         }
 
         return ans;
