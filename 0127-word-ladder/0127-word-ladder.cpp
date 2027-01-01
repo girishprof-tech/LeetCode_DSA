@@ -14,7 +14,7 @@ public:
 
             if (s1 == endWord) end = i;
 
-            for (int j = 1; j <= n; j++) {
+            for (int j = i + 1; j <= n; j++) {
                 string s2 = wordList[j - 1];
 
                 int diff = 0;
@@ -25,6 +25,7 @@ public:
 
                 if (diff == 1) {
                     adj[i].push_back(j);
+                    adj[j].push_back(i);
                 }
             }
 
