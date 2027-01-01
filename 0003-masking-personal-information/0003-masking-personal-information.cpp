@@ -32,11 +32,8 @@ public:
             }
             reverse(last.begin(), last.end());
 
-            if (country == 0) ans += "***-***-";
-            else if (country == 1) ans += "+*-***-***-";
-            else if (country == 2) ans += "+**-***-***-";
-            else ans += "+***-***-***-";
-
+            if (country > 0) ans = "+" + string(country, '*') + "-";
+            ans += "***-***-";
             ans += last;
         }
 
