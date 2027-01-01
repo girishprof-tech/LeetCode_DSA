@@ -1,33 +1,18 @@
 class Solution {
 public:
     int ladderLength(string beginWord, string endWord, vector<string>& wordList) {
-        int n = wordList.size();
-        int m = beginWord.size();
+        int n = wordList.size(), m = beginWord.size();
 
-        bool found = false;
         int end = -1;
         vector<vector<int>> adj(n + 1);
 
-        for (int j = 1; j <= n; j++) {
-            string s2 = wordList[j - 1];
-
-            int diff = 0;
-            for (int i = 0; i < m; i++) {
-                if (beginWord[i] != s2[i]) diff++;
-                if (diff > 1) break;
-            }
+        for (int i = 0; i <= n; i++) {
+            string s1;
             
-            if (diff == 1) {
-                adj[0].push_back(j);
-            }
-        }
+            if (i == 0) s1 = beginWord;
+            else s1 = wordList[i - 1];
 
-        for (int i = 1; i <= n; i++) {
-            string s1 = wordList[i - 1];
-            if (s1 == endWord) {
-                found = true;
-                end = i;
-            }
+            if (s1 == endWord) end = i;
 
             for (int j = 1; j <= n; j++) {
                 string s2 = wordList[j - 1];
@@ -42,12 +27,13 @@ public:
                     adj[i].push_back(j);
                 }
             }
+
         }
 
-        if (!found) return 0;
+        if (end == -1) return 0;
 
-        vector<int> dist(n+1, -1);
-        dist[0] = 0;
+        vector<int> visited(n+1, 0);
+        visited[0] = 1;
         int d = 0;
 
         queue<int> q;
@@ -63,8 +49,9 @@ public:
 
                 for (int v : adj[u]) {
                     if (v == end) return d + 1;
-                    if (dist[v] == -1) {
-                        dist[v] = d;
+
+                    if (!visited[v]) {
+                        visited[v] = 1;
                         q.push(v);
                     }
                 }
