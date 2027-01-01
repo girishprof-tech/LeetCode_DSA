@@ -11,13 +11,10 @@ public:
             cnt++;
         }
 
-        cout << repeated << " " << b << endl;
-
         if (repeated.find(b) != string::npos) return cnt;
 
         repeated += a;
         cnt++;
-        cout << repeated << " " << b << endl;
 
         if (repeated.find(b) == string::npos) return -1;
         return cnt;
