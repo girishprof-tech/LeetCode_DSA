@@ -14,8 +14,8 @@ public:
         if (head == NULL) return head;
         ListNode* curr = head;
 
-        while (curr != NULL && curr->next != NULL) {
-            while (curr->next != NULL && curr->val == curr->next->val) {
+        while (curr) {
+            while (curr->next && curr->val == curr->next->val) {
                 ListNode* temp = curr->next;
                 curr->next = temp->next;
                 delete temp;
