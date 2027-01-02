@@ -43,6 +43,8 @@ public:
             int level = levels[word];
             q.pop();
 
+            if (word == endWord) break;
+
             for (int i = 0; i < m; i++) {
                 string temp = word;
                 for (char ch = 'a'; ch <= 'z'; ch++) {
