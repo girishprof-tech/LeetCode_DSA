@@ -1,34 +1,36 @@
 class Solution {
-public:
-    void dfs(vector<vector<string>>& ans, vector<string>& vec, unordered_set<string>& st, unordered_map<string, int>& levels, string& beginWord) {
+private:
+    void dfs(vector<vector<string>>& ans, vector<string>& vec, unordered_map<string, int>& levels, string& beginWord) {
         string temp = vec.back();
-        if (levels[temp] == 0) {
-            if (temp == beginWord) {
-                reverse(vec.begin(), vec.end());
-                ans.push_back(vec);
-                reverse(vec.begin(), vec.end());
-            }
+        int size = temp.length();
+
+        if (temp == beginWord) {
+            reverse(vec.begin(), vec.end());
+            ans.push_back(vec);
+            reverse(vec.begin(), vec.end());
             return;
         }
 
-        for (int i = 0; i < temp.length(); i++) {
+        for (int i = 0; i < size; i++) {
             string word = temp;
 
             for (char ch = 'a'; ch <= 'z'; ch++) {
                 word[i] = ch;
 
-                if (st.count(word) > 0 && levels[word] < levels[temp]) {
+                if (levels.find(word) != levels.end() && levels[word] < levels[temp]) {
                     vec.push_back(word);
-                    dfs(ans, vec, st, levels, beginWord);
+                    dfs(ans, vec, levels, beginWord);
                     vec.pop_back();
                 }
             }
         }
     }
+
+public:
     vector<vector<string>> findLadders(string beginWord, string endWord, vector<string>& wordList) {
         int n = wordList.size(), m = beginWord.length();
         unordered_set<string> st(wordList.begin(), wordList.end());
-        st.insert(beginWord);
+        st.erase(beginWord);
 
         unordered_map<string, int> levels;
         levels[beginWord] = 0;
@@ -46,21 +48,20 @@ public:
                 for (char ch = 'a'; ch <= 'z'; ch++) {
                     temp[i] = ch;
 
-                    if (st.count(temp) > 0) {
-                        if (levels.count(temp) == 0) {
-                            levels[temp] = level + 1;
-                            q.push(temp);
-                        }
+                    if (st.count(temp)) {
+                        levels[temp] = level + 1;
+                        q.push(temp);
+                        st.erase(temp);
                     }
                 }
             }
         }
+        if (levels.find(endWord) == levels.end()) return {};
 
         vector<vector<string>> ans;
         vector<string> vec = {endWord};
 
-        dfs(ans, vec, st, levels, beginWord);
-
+        dfs(ans, vec, levels, beginWord);
         return ans;
     }
 };
