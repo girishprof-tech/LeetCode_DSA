@@ -17,7 +17,7 @@ public:
         while (curr) {
             while (curr->next && curr->val == curr->next->val) {
                 ListNode* temp = curr->next;
-                curr->next = temp->next;
+                curr->next = curr->next->next;
                 delete temp;
             }
             curr = curr->next;
